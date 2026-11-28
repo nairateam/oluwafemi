@@ -15,7 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000"),
     title: { default: `${s.name} — ${s.role}`, template: `%s — ${s.name}` },
     description: s.seoDescription || undefined,
-    openGraph: { type: "website", siteName: s.name },
+    // The share image itself is src/app/opengraph-image.png (and twitter-image.png).
+    openGraph: { type: "website", siteName: s.name, locale: "en_GB" },
+    twitter: { card: "summary_large_image" },
   };
 }
 
