@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#121212"/>
+  <defs>
+    <clipPath id="top"><rect width="64" height="34"/></clipPath>
+    <clipPath id="bottom"><rect y="37.5" width="64" height="27"/></clipPath>
+  </defs>
+  <g font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="40" fill="#CDF24B" text-anchor="middle">
+    <text x="31" y="46" clip-path="url(#top)">O.</text>
+    <text x="31" y="46" clip-path="url(#bottom)">O.</text>
+  </g>
+</svg>

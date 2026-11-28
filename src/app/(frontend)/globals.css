@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens from the portfolio design (pen.dev “Portfolio v2” frames).
+ * Components use these roles only: bg-paper, text-ink, border-line, bg-lime…
+ */
+@theme inline {
+  --color-*: initial;
+  --color-paper: #f3f0e8;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-night: #0d100f;
+  --color-ink: #121212;
+  --color-ink-2: #3a3a36;
+  --color-muted: #74726b;
+  --color-faint: #b9b4a8;
+  --color-line: #ddd8cc;
+  --color-lime: #cdf24b;
+  --color-live: #2fb45a;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --radius-card: 1.75rem;
+  --radius-panel: 2.25rem;
+
+  --shadow-device: 0 40px 80px -24px rgb(0 0 0 / 0.55), 0 16px 32px -16px rgb(0 0 0 / 0.45);
+
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -6px;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (width >= 64rem) {
+    .wrap {
+      padding-inline: 3rem;
+    }
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* The cut-through wordmark: one line drawn twice, clipped above and below a gap. */
+  .cut {
+    position: relative;
+    display: inline-block;
+    font-weight: 700;
+    line-height: 1.2308;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .cut__top {
+    display: block;
+    clip-path: inset(0 0 44.4% 0);
+  }
+  .cut__bottom {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(61.3% 0 0 0);
+  }
+
+  /* Rise-and-fade when a section scrolls in (enabled by <Reveal>). */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------- Device frames (src/components/devices.tsx) ---------- */
+  /* Brushed titanium: light catching the corners, darker along the flats. */
+  .phone-rim {
+    background: linear-gradient(150deg, #9a9ea5 0%, #3a3d42 16%, #6a6e74 38%, #232528 62%, #5d6167 84%, #a4a8ae 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.18),
+      var(--shadow-device);
+  }
+  .phone-button {
+    position: absolute;
+    width: 1.6%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #4a4d52, #9a9ea5 50%, #4a4d52);
+  }
+
+  /* ---------- Pointer interactions (<Interactions> in client.tsx) ---------- */
+  /* Layers inside a [data-stage] drift by --d px (and tilt by --r deg) with the pointer. */
+  [data-stage] {
+    --tx: 0;
+    --ty: 0;
+  }
+  [data-depth] {
+    transform: perspective(1600px) translate3d(calc(var(--tx) * var(--d, 0) * 1px), calc(var(--ty) * var(--d, 0) * 1px), 0)
+      rotateX(calc(var(--ty) * var(--r, 0) * -1deg)) rotateY(calc(var(--tx) * var(--r, 0) * 1deg));
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-magnetic] {
+    translate: var(--mx, 0) var(--my, 0);
+    transition:
+      translate 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  /* A soft light that follows the pointer across dark sections. */
+  [data-glow] {
+    position: relative;
+    isolation: isolate;
+  }
+  [data-glow]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(600px circle at var(--gx, 50%) var(--gy, -20%), var(--glow, rgb(205 242 75 / 0.09)), transparent 60%);
+    transition: background 0.2s;
+  }
+  .cursor-bubble {
+    display: grid;
+    place-items: center;
+    min-width: 92px;
+    height: 92px;
+    padding-inline: 16px;
+    border-radius: 999px;
+    translate: -50% -50%;
+    scale: 0.3;
+    opacity: 0;
+    background: var(--color-lime);
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+      scale 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.25s;
+  }
+  .cursor-bubble.is-on {
+    scale: 1;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-depth],
+    [data-magnetic] {
+      transform: none;
+      translate: none;
+    }
+  }
+}

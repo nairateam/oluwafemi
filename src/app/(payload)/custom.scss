@@ -1,0 +1,292 @@
+/*
+ * The CMS in the portfolio's look: warm paper, ink and one lime accent.
+ * Payload draws every surface and text colour from one 21-step scale
+ * (--color-base-0 … 1000, light to dark; dark mode reads it reversed), so
+ * retinting that scale from paper to ink restyles the whole admin.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap");
+
+$paper: #f7f5f0;
+$ink: #121212;
+$lime: #cdf24b;
+
+$steps: (50: 5%, 100: 9%, 150: 14%, 200: 20%, 250: 26%, 300: 32%, 350: 38%, 400: 44%, 450: 50%, 500: 55%, 550: 60%, 600: 65%, 650: 70%, 700: 75%, 750: 80%, 800: 85%, 850: 90%, 900: 94%, 950: 97%, 1000: 100%);
+
+:root {
+  --font-body: "Inter Tight", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-base-0: #ffffff;
+  @each $step, $share in $steps {
+    --color-base-#{$step}: color-mix(in srgb, #{$ink} #{$share}, #{$paper});
+  }
+  --pf-lime: #{$lime};
+  --pf-ink: #{$ink};
+  --pf-paper: #{$paper};
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+/* ---- Brand mark (cut-through wordmark) ---- */
+.pf-mark {
+  position: relative;
+  display: inline-block;
+  font-family: "Inter Tight", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.2308;
+  letter-spacing: -0.04em;
+  color: var(--theme-text);
+  white-space: nowrap;
+}
+.pf-mark__top {
+  display: block;
+  clip-path: inset(0 0 44.4% 0);
+}
+.pf-mark__bottom {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(61.3% 0 0 0);
+}
+.pf-mark--icon {
+  font-size: 22px;
+}
+.pf-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  .pf-mark {
+    font-size: 40px;
+  }
+}
+.pf-logo__sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-500);
+}
+
+/* ---- Dashboard ---- */
+.pf-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 40px;
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+.pf-dash__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 32px;
+  border-radius: 24px;
+  background: $ink;
+  color: #fff;
+}
+.pf-dash__eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $lime;
+}
+.pf-dash__title {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.pf-dash__lead {
+  margin: 10px 0 0;
+  max-width: 520px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+}
+.pf-dash__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff !important;
+  &.is-on .pf-dash__dot {
+    background: #5be38a;
+  }
+}
+.pf-dash__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #999;
+}
+.pf-dash__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.pf-dash__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--theme-elevation-0);
+  border: 1px solid var(--theme-elevation-100);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  &:hover {
+    border-color: var(--theme-elevation-400);
+    transform: translateY(-1px);
+  }
+  &.is-alert {
+    background: $lime;
+    border-color: $lime;
+    color: $ink;
+    .pf-dash__stat-label {
+      color: $ink;
+    }
+  }
+}
+.pf-dash__stat-value {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.pf-dash__stat-label {
+  font-size: 13px;
+  color: var(--theme-elevation-600);
+}
+.pf-dash__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pf-dash__action {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--theme-elevation-150);
+  font-size: 14px;
+  font-weight: 600;
+  &:hover {
+    border-color: var(--theme-elevation-500);
+  }
+  &.is-primary {
+    background: $ink;
+    border-color: $ink;
+    color: $lime !important;
+  }
+}
+.pf-dash__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pf-dash__panel {
+  padding: 20px 20px 8px;
+  border-radius: 18px;
+  background: var(--theme-elevation-0);
+  border: 1px solid var(--theme-elevation-100);
+}
+.pf-dash__panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  a {
+    font-size: 13px;
+    color: var(--theme-elevation-600);
+  }
+}
+.pf-dash__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li + li {
+    border-top: 1px solid var(--theme-elevation-100);
+  }
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+  }
+}
+.pf-dash__list-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  strong {
+    font-size: 14px;
+  }
+  span {
+    font-size: 13px;
+    color: var(--theme-elevation-600);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.pf-dash__list-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--theme-elevation-500);
+}
+.pf-dash__pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  &.is-new {
+    background: $lime;
+    color: $ink;
+  }
+  &.is-replied {
+    background: #e2f1e8;
+    color: #1e7a4c;
+  }
+  &.is-archived {
+    background: var(--theme-elevation-100);
+    color: var(--theme-elevation-600);
+  }
+}
+.pf-dash__empty {
+  padding: 12px 0 16px;
+  font-size: 14px;
+  color: var(--theme-elevation-600);
+}
+
+@media (max-width: 900px) {
+  .pf-dash__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pf-dash__stats,
+  .pf-dash__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-dash__grid {
+    grid-template-columns: 1fr;
+  }
+}

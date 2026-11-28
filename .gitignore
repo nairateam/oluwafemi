@@ -1,0 +1,37 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+.pnpm-debug.log*
+
+# env files: never commit secrets (.env, .env.local, …); the example is committed
+.env
+.env*.local
+.env.*
+!.env.example
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local dev database (scripts/dev-db.mjs)
+/.postgres
+
+# payload uploads (local fallback when Cloudinary isn't configured)
+/media
+/.media-cloudinary
+
+# vercel
+.vercel
