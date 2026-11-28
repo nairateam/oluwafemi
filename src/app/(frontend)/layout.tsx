@@ -3,6 +3,7 @@ import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google"
 import { Interactions, Reveal } from "@/components/client";
 import { SiteFooter } from "@/components/site";
 import { getSettings } from "@/lib/cms";
+import { share } from "@/lib/share";
 import "./globals.css";
 
 const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight" });
@@ -15,9 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000"),
     title: { default: `${s.name} — ${s.role}`, template: `%s — ${s.name}` },
     description: s.seoDescription || undefined,
-    // The share image itself is src/app/opengraph-image.png (and twitter-image.png).
-    openGraph: { type: "website", siteName: s.name, locale: "en_GB" },
-    twitter: { card: "summary_large_image" },
+    ...share("/", s.name),
   };
 }
 

@@ -7,6 +7,7 @@ import { projectHref } from "@/components/project-card";
 import { SiteHeader } from "@/components/site";
 import { Icon, Img, Mono } from "@/components/ui";
 import { credit, getProject, getProjects, getSettings, media } from "@/lib/cms";
+import { share } from "@/lib/share";
 import type { Project } from "@/payload-types";
 
 export async function generateStaticParams() {
@@ -18,11 +19,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = await getProject(slug);
+  const [project, settings] = await Promise.all([getProject(slug), getSettings()]);
   if (!project) return {};
   return {
     title: project.metaTitle || project.title,
     description: project.metaDescription || project.summary,
+    ...share(`/work/${slug}`, settings.name),
   };
 }
 

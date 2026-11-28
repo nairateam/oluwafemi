@@ -7,11 +7,12 @@ import { ProjectCard, projectHref } from "@/components/project-card";
 import { SiteHeader } from "@/components/site";
 import { Button, Icon, Img, Mono } from "@/components/ui";
 import { credit, getProjects, getSettings, media } from "@/lib/cms";
+import { share } from "@/lib/share";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Products I’ve designed, built and shipped — my startup, independent builds and agency work.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { name } = await getSettings();
+  return { title: "Work", description: "Products I’ve designed, built and shipped — my startup, independent builds and agency work.", ...share("/work", name) };
+}
 
 const FILTERS = [
   { value: "product", label: "Product" },

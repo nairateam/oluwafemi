@@ -4,8 +4,12 @@ import { ContactForm } from "@/components/contact-form";
 import { SiteHeader } from "@/components/site";
 import { Icon, Mono } from "@/components/ui";
 import { getContact, getSettings, lines } from "@/lib/cms";
+import { share } from "@/lib/share";
 
-export const metadata: Metadata = { title: "Contact", description: "Tell me what you’re building. I read every brief myself." };
+export async function generateMetadata(): Promise<Metadata> {
+  const { name } = await getSettings();
+  return { title: "Contact", description: "Tell me what you’re building. I read every brief myself.", ...share("/contact", name) };
+}
 
 export default async function ContactPage() {
   const [contact, settings] = await Promise.all([getContact(), getSettings()]);

@@ -5,8 +5,12 @@ import { SiteHeader } from "@/components/site";
 import { MaterialSymbol } from "@/components/symbols";
 import { Button, Img, Mono, cn } from "@/components/ui";
 import { getAbout, getExperience, getSettings, lines, media, paragraphs, projects } from "@/lib/cms";
+import { share } from "@/lib/share";
 
-export const metadata: Metadata = { title: "About", description: "Who I am, where I’ve worked and the tools I reach for." };
+export async function generateMetadata(): Promise<Metadata> {
+  const { name } = await getSettings();
+  return { title: "About", description: "Who I am, where I’ve worked and the tools I reach for.", ...share("/about", name) };
+}
 
 export default async function AboutPage() {
   const [about, experience, settings] = await Promise.all([getAbout(), getExperience(), getSettings()]);
